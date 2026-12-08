@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-102209-2495-ALMCoprimeTransversalProbability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a subgroup $A$ of a finite group $X$, let $\\mathrm{DT}_X(A,A)$ be the set of subsets of $X$ that contain exactly one representative of every left coset of $A$ and every right coset of $A$. With $[X:A]$ denoting the index of $A$, define\n\n$$P_X(A)=\\frac{|\\mathrm{DT}_X(A,A)|}{|A|^{[X:A]}},\\qquad \\operatorname{tp}(X)=\\min_{A\\le X}P_X(A).$$\n\nLet $G$ and $K$ be finite groups with $\\gcd(|G|,|K|)=1$. Does the following equality hold in (4.13)?\n\n$$\\operatorname{tp}(G\\times K)=\\min\\{\\operatorname{tp}(G)^{|K|},\\operatorname{tp}(K)^{|G|}\\}.$$",
+          "title": "Aivazidis–Loukaki–Müller Problem 5.3 on Common Transversal Probability for Coprime-Order Direct Products",
+          "value": "The equality would determine the common transversal probability of a direct product of coprime-order groups from the common transversal probabilities and orders of its two factors."
+        },
+        "zh": {
+          "statement": "设 $A$ 是有限群 $X$ 的子群。记 $\\mathrm{DT}_X(A,A)$ 为所有双侧横截集组成的集合。其中每个元素都是 $X$ 的一个子集，在 $A$ 的每个左陪集和每个右陪集中恰好各取一个代表元。记 $[X:A]$ 为 $A$ 的指数，定义\n\n$$P_X(A)=\\frac{|\\mathrm{DT}_X(A,A)|}{|A|^{[X:A]}},\\qquad \\operatorname{tp}(X)=\\min_{A\\le X}P_X(A).$$\n\n设 $G$ 和 $K$ 为有限群，且 $\\gcd(|G|,|K|)=1$。式 (4.13) 此时是否取等号，即是否有下式？\n\n$$\\operatorname{tp}(G\\times K)=\\min\\{\\operatorname{tp}(G)^{|K|},\\operatorname{tp}(K)^{|G|}\\}.$$",
+          "title": "Aivazidis–Loukaki–Müller 问题 5.3 的群阶互素情形下的直积公共横截集概率",
+          "value": "该等式用两个因子的公共横截集概率及群阶，确定群阶互素时直积的公共横截集概率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stefanos Aivazidis",
+          "Maria Loukaki",
+          "Thomas W. Müller"
+        ],
+        "locator": "Problem 5.3, coprime-order clause, printed p. 37. The direct-product bound is (4.13) in the proof of Corollary 4.18 on printed p. 36 and appears as (4.17) in the HTML. Definition 3.1(i)–(iii), printed p. 8, defines the probability and its minimum.",
+        "path": "README.md",
+        "prior_credit": "The TrureTuring dossier credits Haobo Ma and Wenlin Zhang with proving the coprime-order assertion in Normal-extension monotonicity: Problem 5.2 of Aivazidis, Loukaki and Müller, §4, Corollary 7. The dossier records the supplied note.tex SHA-256 9018aa41822dc655bc91fea965ddbdbd66532ebc217166d7fb5642a9c0361c11. TrureTuring formalizes that proof in CoprimeProduct.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "c278203a2b6f545671e6707c7f2bda448c82f948",
+        "sha256": "5931a65ad15b38e3677b19b40e9062495ecac1fc03124db1b87b657fdc6e2beb"
+      },
+      "state": "preparing",
+      "target_digest": "df1bd914c7fb6b174275cc3759eceb24509c0f621db28be36d9c84ee567a415e"
+    }
+  }
 }
