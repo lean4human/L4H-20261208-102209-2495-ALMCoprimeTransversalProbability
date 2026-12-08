@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For A trivial the whole ambient group is the unique transversal on both sides. For A equal to the whole group each singleton is a common transversal.",
+      "clause": "two-sided-transversals",
+      "conclusion": "The counted objects are precisely the common transversal subsets of A.",
+      "definitions": "Bijectivity of multiplication T × A → G means exactly one element t of T in each left coset gA. Bijectivity of A × T → G gives the corresponding right cosets Ag.",
+      "dependencies": "Definition 3.1(i) and Mathlib's complement characterization by unique coset representatives.",
+      "hypotheses": "The same subgroup occurs in both predicates, as required for DT_X(A,A).",
+      "nonvacuity": "For the trivial subgroup of any finite group the subtype contains the whole group.",
+      "quantifiers": "For each finite group and each subgroup, the subtype ranges over all subsets of the ambient group.",
+      "scope_and_credit": "Aivazidis, Loukaki and Müller give the original definition for equal-index pairs of subgroups. The diagonal case gives the objects counted in Problem 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive even for a trivial subgroup or a group of order one.",
+      "clause": "probability-and-minimum",
+      "conclusion": "The defined rational probability and its group-level minimum equal the values in Definition 3.1(ii)–(iii).",
+      "definitions": "A.index is [X:A]. There are |A| choices in each left coset, so |A|^[X:A] counts all left transversals. ALMCoprime.tp uses Finset.univ.inf' on the finite type of subgroups to attain the minimum.",
+      "dependencies": "Definition 3.1(ii)–(iii), with Mathlib's Nat.card, Subgroup.index and Finset.inf'.",
+      "hypotheses": "Finiteness makes the counts and the subgroup lattice finite. The subgroup order is positive.",
+      "nonvacuity": "The set of subgroups is nonempty and the finite minimum is attained.",
+      "quantifiers": "The normalized probability is defined for every subgroup. The minimum ranges over the full subgroup lattice.",
+      "scope_and_credit": "The normalized probability and its minimum are defined by the paper's three authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Group orders are positive and gcd(1,n) = 1 for every order n.",
+      "clause": "finite-groups-with-coprime-orders",
+      "conclusion": "The ensuing equality is tested for every pair satisfying coprimality.",
+      "definitions": "Nat.card is the finite order and Nat.Coprime is the condition that their gcd equals one.",
+      "dependencies": "Problem 5.3's second sentence supplies coprimality. The finite-group domain comes from the statement of Corollary 4.18 and the definitions used in the bound.",
+      "hypotheses": "G and K are arbitrary finite groups with gcd(|G|,|K|) = 1. The product is the direct product with componentwise multiplication and there are no further restrictions on the two factors.",
+      "nonvacuity": "For example, cyclic groups of orders 2 and 3 satisfy the hypothesis, as do S3 and a cyclic group of order 5. The latter is explicitly considered after Corollary 4.18.",
+      "quantifiers": "Every pair of group structures on finite types is included. Any finite group can be represented on such a type by relabeling its elements.",
+      "scope_and_credit": "The three original authors state the coprime-order condition in both arXiv versions and in the journal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trivial factors are included. Every subgroup contains the identity, so its order and the normalizing denominator are positive. The subgroup minimum always includes the trivial and whole subgroups. For a trivial factor its tp is 1 and the proposed equality reduces to the other factor's tp.",
+      "clause": "direct-product-equality",
+      "conclusion": "The common transversal probability of G × K equals the minimum of tp(G) raised to |K| and tp(K) raised to |G|.",
+      "definitions": "The product uses componentwise group operations. Each exponent is the order of the opposite factor.",
+      "dependencies": "The two terms come from PDF equation (4.13). The target asks for equality as in the second sentence of Problem 5.3. Ma–Zhang §4 Corollary 7 supplies the written proof and the pinned result proves it in Lean.",
+      "hypotheses": "The equality uses exactly the finite and coprime-order assumptions of the preceding clause.",
+      "nonvacuity": "For example, cyclic groups of orders 2 and 3 satisfy the hypothesis, as do S3 and a cyclic group of order 5. The latter is explicitly considered after Corollary 4.18.",
+      "quantifiers": "The equality is asserted uniformly for every eligible finite pair.",
+      "scope_and_credit": "Aivazidis, Loukaki and Müller posed the question. Haobo Ma and Wenlin Zhang proved the coprime-order assertion. The general equality classification remains a separate question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1da4e180a7c80da98950dc15fe94cee882133e34df11458227e365199a374f93",
+  "repository": "lean4human/L4H-20261208-102209-2495-ALMCoprimeTransversalProbability",
+  "reviewer_operation": "site-review-W4JnKG5Ff7Onn3I944PHgw4SGpNiLTX5jKC_FFM6KUE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Aivazidis–Loukaki–Müller, arXiv:2209.00986v2, printed p. 37, Problem 5.3, second sentence. The equality refers to the two-factor bound in the proof of Corollary 4.18 on p. 36, PDF equation (4.13) and HTML equation (4.17). Definition 3.1(i)–(iii) is on p. 8. The same question is in arXiv v1, p. 37, Problem 12.3 and equation (24), and the 2024 journal version, Problem 5.3, p. 1280. Each element of TwoSidedTransversals is a subset of the group. The two IsComplement predicates give unique factorizations g = ta and g = at, equivalent to one representative in each left and right coset. Divide the cardinality of this subtype by the subgroup order raised to its index, in the rationals. Finset.univ.inf' takes the minimum over every subgroup of the finite group. G and K are arbitrary finite groups with gcd(|G|,|K|) = 1. The product is the direct product with componentwise multiplication and there are no further restrictions on the two factors. The common transversal probability of G × K equals the minimum of tp(G) raised to |K| and tp(K) raised to |G|. The target answers the second sentence, which predicts equality for all pairs of finite groups with coprime orders. The first sentence asks for a classification for arbitrary pairs and still lacks a complete classification in the sources checked. The later Ma–Zhang Corollary 7 and the independently compiled pinned Lean result both cover this entire coprime-order assertion, including trivial factors.",
+  "source_digest": "5931a65ad15b38e3677b19b40e9062495ecac1fc03124db1b87b657fdc6e2beb",
+  "target_id": "proposition"
+}
