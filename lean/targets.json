@@ -24,6 +24,30 @@
           "value": "该等式用两个因子的公共横截集概率及群阶，确定群阶互素时直积的公共横截集概率。"
         }
       },
+      "review": {
+        "boundary_cases": "Trivial factors are included. Every subgroup contains the identity, so its order and the normalizing denominator are positive. The subgroup minimum always includes the trivial and whole subgroups. For a trivial factor its tp is 1 and the proposed equality reduces to the other factor's tp.",
+        "correspondence": {
+          "conclusion": "The common transversal probability of G × K equals the minimum of tp(G) raised to |K| and tp(K) raised to |G|.",
+          "correspondence": "Mathlib's two complement predicates identify the actual left and right coset representatives. Cardinalities, index, subgroup minimum and the two swapped order exponents all agree with the paper. Rational arithmetic represents the same normalized ratios and minimum as the paper.",
+          "definitions": "Each element of TwoSidedTransversals is a subset of the group. The two IsComplement predicates give unique factorizations g = ta and g = at, equivalent to one representative in each left and right coset. Divide the cardinality of this subtype by the subgroup order raised to its index, in the rationals. Finset.univ.inf' takes the minimum over every subgroup of the finite group.",
+          "hypotheses": "G and K are arbitrary finite groups with gcd(|G|,|K|) = 1. The product is the direct product with componentwise multiplication and there are no further restrictions on the two factors.",
+          "reviewer": "site-review-W4JnKG5Ff7Onn3I944PHgw4SGpNiLTX5jKC_FFM6KUE",
+          "scope": "The target answers the second sentence, which predicts equality for all pairs of finite groups with coprime orders. The first sentence asks for a classification for arbitrary pairs and still lacks a complete classification in the sources checked.",
+          "source_statement": "Aivazidis–Loukaki–Müller, arXiv:2209.00986v2, printed p. 37, Problem 5.3, second sentence. The equality refers to the two-factor bound in the proof of Corollary 4.18 on p. 36, PDF equation (4.13) and HTML equation (4.17). Definition 3.1(i)–(iii) is on p. 8. The same question is in arXiv v1, p. 37, Problem 12.3 and equation (24), and the 2024 journal version, Problem 5.3, p. 1280."
+        },
+        "dependencies": "The target uses Mathlib's complement predicates, natural cardinalities, subgroup index, finite minimum and gcd. Its definitions match arXiv v2 Definition 3.1 and the equality uses both terms of Corollary 4.18's bound.",
+        "domains": "The target ranges over all finite groups on Lean Type, with no commutativity or order bound. All finite groups can be represented there.",
+        "evidence": {
+          "audit_sha256": "088e4d5d3de8204298d18e6f9e9bd9adce8589b864dbebaa302211854456186c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1da4e180a7c80da98950dc15fe94cee882133e34df11458227e365199a374f93"
+        },
+        "nonvacuity": "For example, cyclic groups of orders 2 and 3 satisfy the hypothesis, as do S3 and a cyclic group of order 5. The latter is explicitly considered after Corollary 4.18.",
+        "preparer": "site-publication-c278203a2b6f545671e6707c7f2bda448c82f948",
+        "reviewer": "site-review-W4JnKG5Ff7Onn3I944PHgw4SGpNiLTX5jKC_FFM6KUE",
+        "source_sha256": "5931a65ad15b38e3677b19b40e9062495ecac1fc03124db1b87b657fdc6e2beb",
+        "target_digest": "df1bd914c7fb6b174275cc3759eceb24509c0f621db28be36d9c84ee567a415e"
+      },
       "source": {
         "authors": [
           "Stefanos Aivazidis",
@@ -36,7 +60,7 @@
         "revision": "c278203a2b6f545671e6707c7f2bda448c82f948",
         "sha256": "5931a65ad15b38e3677b19b40e9062495ecac1fc03124db1b87b657fdc6e2beb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "df1bd914c7fb6b174275cc3759eceb24509c0f621db28be36d9c84ee567a415e"
     }
   }
